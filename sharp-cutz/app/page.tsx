@@ -70,8 +70,8 @@ function Hero() {
       <div className={styles.heroShade} aria-hidden="true" />
       <div className={styles.heroContent}>
         <Reveal mode="load" fadeOnly><span className={styles.tag}>BARBERSHOP · BENIN CITY</span></Reveal>
-        <Reveal mode="load" delay={0.08} fadeOnly><h1 id="hero-title">{shop.name}</h1></Reveal>
-        <Reveal mode="load" delay={0.16} fadeOnly><p>{shop.tagline}</p></Reveal>
+        <Reveal mode="load" delay={0.08}><h1 id="hero-title">{shop.name}</h1></Reveal>
+        <Reveal mode="load" delay={0.16}><p>{shop.tagline}</p></Reveal>
         <Reveal mode="load" delay={0.24} fadeOnly><BookButton label="Book a cut" /></Reveal>
       </div>
     </section>

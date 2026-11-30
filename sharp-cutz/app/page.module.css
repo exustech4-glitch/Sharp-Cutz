@@ -615,6 +615,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .heroPhoto {
+    animation: none;
+    transform: none;
+  }
+
   .bookButton,
   .cutCard,
   .nav a {

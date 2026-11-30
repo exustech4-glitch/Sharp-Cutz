@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent, SyntheticEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import styles from "./BookingModal.module.css";
 
 const services = ["Shop cut", "Kids' cut", "Home service"] as const;
 const preferredDays = ["Weekday afternoon", "Friday", "Saturday", "Sunday", "Not sure"] as const;
+
+const DIALOG_EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 type BookingResponse = { ok?: boolean; field?: string };
 
@@ -14,7 +16,7 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closingRef = useRef(false);
   const reducedMotion = useReducedMotion();
-  const [isClosing, setIsClosing] = useState(false);
+  const animationRef = useRef<Animation | null>(null);
   const [service, setService] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
@@ -25,27 +27,44 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
     if (!dialog) return;
 
     if (open && !dialog.open) {
+      animationRef.current?.cancel();
       closingRef.current = false;
-      setIsClosing(false);
       dialog.showModal();
+      animationRef.current = dialog.animate(
+        [
+          { opacity: 0, transform: reducedMotion ? "none" : "scale(0.97)" },
+          { opacity: 1, transform: reducedMotion ? "none" : "scale(1)" },
+        ],
+        { duration: 200, easing: DIALOG_EASE },
+      );
       dialog.querySelector<HTMLInputElement>("input[name='name']")?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
+    } else if (!open) {
+      animationRef.current?.cancel();
+      animationRef.current = null;
+      closingRef.current = false;
+      if (dialog.open) dialog.close();
     }
-  }, [open]);
+  }, [open, reducedMotion]);
+
+  useEffect(() => () => animationRef.current?.cancel(), []);
 
   function requestClose() {
-    if (closingRef.current) return;
+    const dialog = dialogRef.current;
+    if (closingRef.current || !dialog?.open) return;
+    const current = getComputedStyle(dialog);
+    const from = { opacity: current.opacity, transform: current.transform };
+    animationRef.current?.cancel();
     closingRef.current = true;
-    if (reducedMotion) {
-      onClose();
-      return;
-    }
-    setIsClosing(true);
-  }
-
-  function finishClose() {
-    if (closingRef.current && isClosing) onClose();
+    const animation = dialog.animate(
+      [from, { opacity: 0, transform: reducedMotion ? "none" : "scale(0.97)" }],
+      { duration: 200, easing: DIALOG_EASE, fill: "forwards" },
+    );
+    animationRef.current = animation;
+    animation.finished
+      .then(() => {
+        if (animationRef.current === animation && closingRef.current) onClose();
+      })
+      .catch(() => {});
   }
 
   useEffect(() => {
@@ -117,16 +136,12 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
   }
 
   return (
-    <motion.dialog
+    <dialog
       ref={dialogRef}
       className={styles.dialog}
       aria-labelledby="booking-title"
       onCancel={handleCancel}
       onClick={handleBackdropClick}
-      initial={false}
-      animate={isClosing ? { opacity: 0, y: 12, scale: 0.98 } : { opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
-      onAnimationComplete={finishClose}
     >
       {isSent ? (
         <section className={styles.success} aria-live="polite">
@@ -218,6 +233,6 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
           </form>
         </>
       )}
-    </motion.dialog>
+    </dialog>
   );
 }

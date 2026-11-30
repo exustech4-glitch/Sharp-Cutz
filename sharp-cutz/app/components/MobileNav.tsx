@@ -38,8 +38,14 @@ export default function MobileNav() {
           <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
-      {open && (
-        <nav className={styles.menu} id="mobile-navigation" aria-label="Mobile navigation">
+              <nav
+          className={styles.menu}
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          data-open={open ? "true" : "false"}
+          aria-hidden={!open}
+          inert={!open}
+        >
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
@@ -47,7 +53,6 @@ export default function MobileNav() {
             <BookButton label="Book a cut" />
           </div>
         </nav>
-      )}
     </header>
   );
 }
