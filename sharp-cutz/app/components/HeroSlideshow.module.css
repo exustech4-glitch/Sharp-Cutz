@@ -1,0 +1,67 @@
+.photos {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 950ms ease-in-out;
+}
+
+.active { opacity: 1; }
+.photo { object-fit: cover; object-position: 70% center; }
+
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(calc(100% - 32px), var(--container));
+  margin: 0 auto;
+  color: var(--steel);
+  font-family: var(--font-head);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.counter {
+  flex: 0 0 68px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.current { color: var(--brass); font-weight: 700; }
+.label { flex: 1; min-width: 0; }
+.actions { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.control {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-btn);
+  background: var(--carbon);
+  color: var(--steel);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.control:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.control svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .control:hover { border-color: var(--brass); color: var(--brass); }
+}
+@media (min-width: 900px) {
+  .controls { left: 24px; right: 24px; width: min(calc(100% - 48px), var(--container)); }
+  .photo { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .control { transition: none; }
+}

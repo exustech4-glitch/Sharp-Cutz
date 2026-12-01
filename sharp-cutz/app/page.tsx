@@ -3,6 +3,7 @@ import { shop } from "@/lib/config";
 import BookingProvider from "./components/booking/BookingProvider";
 import BookButton from "./components/booking/BookButton";
 import Reveal from "./components/Reveal";
+import HeroSlideshow from "./components/HeroSlideshow";
 import MobileNav from "./components/MobileNav";
 import ThemeToggle from "./components/ThemeToggle";
 import styles from "./page.module.css";
@@ -23,8 +24,8 @@ const cuts = [
   {
     title: "Home service",
     text: "We come to you. Ask us, and the shop confirms your time.",
-    src: "/images/home-service-20261128.jpg",
-    alt: "A barber cutting a client's hair in a home compound",
+    src: "/images/slideshow-home-20261201.jpg",
+    alt: "A barber cutting a client's hair on a home veranda",
   },
 ];
 
@@ -57,16 +58,7 @@ function TopBar() {
 function Hero() {
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-title">
-      <div className={`${styles.imageSurface} ${styles.heroImage}`}>
-        <Image
-          src="/images/hero-barbershop-20261128.jpg"
-          alt="A Nigerian barber giving a fade to a client in a busy barbershop"
-          fill
-          preload
-          sizes="100vw"
-          className={styles.heroPhoto}
-        />
-      </div>
+      <HeroSlideshow />
       <div className={styles.heroShade} aria-hidden="true" />
       <div className={styles.heroContent}>
         <Reveal mode="load" fadeOnly><span className={styles.tag}>BARBERSHOP · BENIN CITY</span></Reveal>
@@ -143,8 +135,8 @@ function HomeService() {
       </div>
       <div className={`${styles.imageSurface} ${styles.wideImage} ${styles.homeImage}`}>
         <Image
-          src="/images/home-service-20261128.jpg"
-          alt="A Nigerian barber arriving with a kit bag and cutting a client's hair at home"
+          src="/images/slideshow-home-20261201.jpg"
+          alt="A Nigerian barber cutting a client's hair on a home veranda"
           fill
           sizes="(min-width: 900px) 50vw, 100vw"
           className={styles.widePhoto}
