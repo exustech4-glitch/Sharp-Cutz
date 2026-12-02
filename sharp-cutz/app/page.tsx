@@ -4,7 +4,8 @@ import BookingProvider from "./components/booking/BookingProvider";
 import BookButton from "./components/booking/BookButton";
 import Reveal from "./components/Reveal";
 import HeroSlideshow from "./components/HeroSlideshow";
-import MobileNav from "./components/MobileNav";
+import NavBar from "./components/NavBar";
+import { styles as styleList } from "./components/style-list";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -93,6 +94,41 @@ function CutsGrid() {
               <div className={styles.cardLink}><BookButton label="Book this cut" /></div>
             </div>
           </article>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function StylesGallery() {
+  return (
+    <section className={`${styles.section} ${styles.darkSection}`} id="styles" aria-labelledby="styles-title">
+      <div className={styles.sectionHeading}>
+        <h2 id="styles-title">Our styles</h2>
+        <span className={styles.tag}>{styleList.length} STYLES</span>
+      </div>
+      <div className={styles.stylesGrid}>
+        {styleList.map((style, index) => (
+          <Reveal key={style.name} delay={(index % 3) * 0.06}>
+            <article className={styles.styleCard}>
+              <div className={`${styles.imageSurface} ${styles.cardImage} ${styles.styleImage}`}>
+                <Image
+                  src={style.src}
+                  alt={style.alt}
+                  fill
+                  sizes="(min-width: 900px) 33vw, 100vw"
+                  className={styles.cardPhoto}
+                />
+              </div>
+              <div className={styles.styleCopy}>
+                <h3>{style.name}</h3>
+                <p>{style.text}</p>
+                <div className={styles.styleBook}>
+                  <BookButton label={`Book ${style.name.toLowerCase()}`} preset={style.preset} />
+                </div>
+              </div>
+            </article>
           </Reveal>
         ))}
       </div>
@@ -202,10 +238,11 @@ export default function Home() {
   return (
     <BookingProvider>
       <main className={styles.page}>
-        <MobileNav />
+        <NavBar />
         <Hero />
         <div className={styles.content}>
           <CutsGrid />
+          <StylesGallery />
           <BestTimes />
           <HomeService />
           <VisitInfo />

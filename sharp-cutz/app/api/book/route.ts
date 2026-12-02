@@ -31,6 +31,7 @@ export async function POST(request: Request) {
   const service = field(values.service);
   const preferredDay = field(values.preferred_day);
   const areaInput = field(values.area);
+  const style = field(values.style);
   const note = field(values.note);
 
   if (name.length < 2 || name.length > 60) return bad("name");
@@ -39,6 +40,7 @@ export async function POST(request: Request) {
   if (!DAYS.includes(preferredDay as (typeof DAYS)[number])) return bad("preferred_day");
   if (service === "Home service" && (areaInput.length < 1 || areaInput.length > 80)) return bad("area");
   if (areaInput.length > 80) return bad("area");
+  if (style.length > 60) return bad("style");
   if (note.length > 300) return bad("note");
 
   try {
@@ -49,6 +51,7 @@ export async function POST(request: Request) {
       service,
       preferred_day: preferredDay,
       area: service === "Home service" ? areaInput : null,
+      style: style || null,
       note: note || null,
     });
 

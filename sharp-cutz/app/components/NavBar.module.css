@@ -1,0 +1,102 @@
+.header {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+}
+
+.wordmark {
+  color: var(--brass);
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex-basis: 100%;
+  order: 3;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav::-webkit-scrollbar { display: none; }
+
+.link {
+  display: inline-flex;
+  min-height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--steel);
+  font: 600 11px var(--font-head);
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.link:active { color: var(--brass); }
+.link:hover { border-color: var(--brass); }
+
+.active {
+  border-color: var(--brass);
+  background: var(--brass);
+  color: var(--button-ink);
+}
+
+.actions {
+  display: flex;
+  order: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.wordmark:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .actions :global(button) { min-width: 0; padding: 0 12px; }
+}
+
+@media (min-width: 900px) {
+  .header {
+    flex-wrap: nowrap;
+    padding-right: max(24px, calc((100% - var(--container)) / 2));
+    padding-left: max(24px, calc((100% - var(--container)) / 2));
+  }
+
+  .nav {
+    flex-basis: auto;
+    order: 0;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .actions { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+}

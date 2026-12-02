@@ -12,12 +12,14 @@ const DIALOG_EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 type BookingResponse = { ok?: boolean; field?: string };
 
-export default function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export type BookingPreset = { service?: string; style?: string } | null;
+
+export default function BookingModal({ open, onClose, preset }: { open: boolean; onClose: () => void; preset?: BookingPreset }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closingRef = useRef(false);
   const reducedMotion = useReducedMotion();
   const animationRef = useRef<Animation | null>(null);
-  const [service, setService] = useState("");
+  const [service, setService] = useState(preset?.service ?? "");
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -45,6 +47,11 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
       if (dialog.open) dialog.close();
     }
   }, [open, reducedMotion]);
+
+  useEffect(() => {
+    if (open && preset?.service) setService(preset.service);
+    if (!open) setService("");
+  }, [open, preset?.service]);
 
   useEffect(() => () => animationRef.current?.cancel(), []);
 
@@ -103,6 +110,7 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
       service: values.service,
       preferred_day: values.preferred_day,
       area: values.area,
+      style: preset?.style ?? "",
       note: values.note,
       website: values.website,
     };
@@ -158,7 +166,7 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
         <>
           <header className={styles.header}>
             <div>
-              <h2 id="booking-title">Book a cut</h2>
+              <h2 id="booking-title">{preset?.style ? `Book: ${preset.style}` : "Book a cut"}</h2>
               <p>Send a request. The shop will contact you to confirm a time.</p>
             </div>
             <button className={styles.closeButton} type="button" aria-label="Close booking form" onClick={requestClose}>

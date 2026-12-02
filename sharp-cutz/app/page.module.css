@@ -634,6 +634,16 @@
   }
 }
 
+@media (min-width: 900px) {
+  .stylesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .styleCard,
+  .styleCard:hover { transition: none; transform: none; }
+  .styleCard:hover .cardPhoto { transform: none; }
+}
+
 /* Editorial section roles inherit from global design tokens. */
 .page { letter-spacing: 0; }
 .content { width: 100%; }
@@ -746,6 +756,19 @@
   text-underline-offset: 5px;
 }
 .cardLink .bookButton::after { content: "↗"; margin-left: 14px; text-decoration: none; }
+.stylesGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.styleCard {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--carbon);
+}
+.styleImage { aspect-ratio: 4 / 3; min-height: 0; }
+.styleCopy { padding: 16px 18px 20px; }
+.styleCopy h3 { font-weight: 700; font-size: 22px; text-transform: uppercase; line-height: 1.2; }
+.styleCopy p { margin: 8px 0 0; color: var(--slate); font-size: 14px; line-height: 22px; }
+.styleBook { margin-top: 14px; }
+.styleBook .bookButton { min-width: 0; }
 .cutCard:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
 .cutCard:hover .cardPhoto { transform: none; }
 .wideImage { border-radius: 0; }
@@ -762,4 +785,8 @@
   .cardCopy { grid-column: 1; grid-row: 1; padding: 0; }
   .cardNumber { font-size: 96px; }
   .cardCopy h3 { font-size: 36px; }
+  .stylesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .styleCard { transition: border-color 200ms ease, box-shadow 200ms ease; }
+  .styleCard:hover { border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 12px 32px -4px rgba(212, 175, 55, 0.08); }
+  .styleCard:hover .cardPhoto { transform: scale(1.05); }
 }
