@@ -37,7 +37,8 @@
   white-space: nowrap;
 }
 .current { color: var(--brass); font-weight: 700; }
-.label { flex: 1; min-width: 0; }
+.label { flex: 1; min-width: 0; line-height: 18px; }
+.caption { display: block; font-size: 10px; color: var(--editorial-muted-light); }
 .actions { display: flex; gap: 6px; flex: 0 0 auto; }
 
 .control {

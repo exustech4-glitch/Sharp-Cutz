@@ -9,3 +9,8 @@ export const heroSlides = [
 export function advanceHeroSlide(index: number, direction: number) {
   return ((index + direction) % heroSlides.length + heroSlides.length) % heroSlides.length;
 }
+
+export function heroSwipeDirection(deltaX: number, deltaY: number) {
+  if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return 0;
+  return deltaX < 0 ? 1 : -1;
+}

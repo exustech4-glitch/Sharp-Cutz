@@ -5,8 +5,24 @@ import BookButton from "./components/booking/BookButton";
 import Reveal from "./components/Reveal";
 import HeroSlideshow from "./components/HeroSlideshow";
 import MobileNav from "./components/MobileNav";
-import ThemeToggle from "./components/ThemeToggle";
 import styles from "./page.module.css";
+
+export const metadata = {
+  title: "Sharp Cutz | Cuts & Home Service in Benin City",
+  description: "Shop cuts, kids' cuts and home-service haircuts from Sharp Cutz on Sapele Road, Benin City. Browse our work and book a cut.",
+  openGraph: {
+    title: "Sharp Cutz | Cuts & Home Service in Benin City",
+    description: "Shop cuts, kids' cuts and home-service haircuts on Sapele Road, Benin City.",
+    type: "website",
+    images: ["https://sharp-cutz.vercel.app/images/hero-barbershop-20261128.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sharp Cutz | Cuts & Home Service in Benin City",
+    description: "Shop cuts, kids' cuts and home-service haircuts on Sapele Road, Benin City.",
+    images: ["https://sharp-cutz.vercel.app/images/hero-barbershop-20261128.jpg"],
+  },
+};
 
 const cuts = [
   {
@@ -35,26 +51,6 @@ const bestTimes = [
   "Saturday has the longest wait, so come early or pick a weekday.",
 ];
 
-function TopBar() {
-  return (
-    <header className={styles.topBar}>
-      <a className={styles.wordmark} href="#top" aria-label="Sharp Cutz home">
-        SHARP CUTZ
-      </a>
-      <nav className={styles.nav} aria-label="Main navigation">
-        <a href="#cuts">Our cuts</a>
-        <a href="#times">Best times</a>
-        <a href="#home">Home service</a>
-        <a href="#visit">Find us</a>
-      </nav>
-      <div className={styles.topActions}>
-        <ThemeToggle />
-        <BookButton label="Book a cut" />
-      </div>
-    </header>
-  );
-}
-
 function Hero() {
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-title">
@@ -63,7 +59,7 @@ function Hero() {
       <div className={styles.heroContent}>
         <Reveal mode="load" fadeOnly><span className={styles.tag}>BARBERSHOP · BENIN CITY</span></Reveal>
         <Reveal mode="load" delay={0.08}><h1 id="hero-title">{shop.name}</h1></Reveal>
-        <Reveal mode="load" delay={0.16}><p>{shop.tagline}</p></Reveal>
+        <Reveal mode="load" delay={0.16}><p className={styles.serifPhrase}>{shop.tagline}</p></Reveal>
         <Reveal mode="load" delay={0.24} fadeOnly><BookButton label="Book a cut" /></Reveal>
       </div>
     </section>
@@ -72,7 +68,7 @@ function Hero() {
 
 function CutsGrid() {
   return (
-    <section className={styles.section} id="cuts" aria-labelledby="cuts-title">
+    <section className={`${styles.section} ${styles.creamSection}`} id="cuts" aria-labelledby="cuts-title">
       <div className={styles.sectionHeading}>
         <h2 id="cuts-title">Our cuts</h2>
         <span className={styles.tag}>3 CUTS</span>
@@ -86,13 +82,15 @@ function CutsGrid() {
                 src={cut.src}
                 alt={cut.alt}
                 fill
-                sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"
+                sizes="(min-width: 900px) 50vw, 100vw"
                 className={styles.cardPhoto}
               />
             </div>
             <div className={styles.cardCopy}>
+              <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{cut.title}</h3>
               <p>{cut.text}</p>
+              <div className={styles.cardLink}><BookButton label="Book this cut" /></div>
             </div>
           </article>
           </Reveal>
@@ -105,7 +103,7 @@ function CutsGrid() {
 function BestTimes() {
   return (
     <Reveal>
-    <section className={`${styles.section} ${styles.bestTimes}`} id="times" aria-labelledby="times-title">
+    <section className={`${styles.section} ${styles.bestTimes} ${styles.darkSection}`} id="times" aria-labelledby="times-title">
       <div className={styles.sectionHeading}>
         <h2 id="times-title">Best times to come</h2>
         <span className={styles.tag}>3 BEST TIMES</span>
@@ -126,10 +124,10 @@ function BestTimes() {
 function HomeService() {
   return (
     <Reveal fadeOnly>
-    <section className={`${styles.section} ${styles.splitSection}`} id="home" aria-labelledby="home-title">
+    <section className={`${styles.section} ${styles.splitSection} ${styles.creamSection}`} id="home" aria-labelledby="home-title">
       <div className={styles.splitCopy}>
         <span className={styles.tag}>A HOME SERVICE WHEN YOU NEED IT</span>
-        <h2 id="home-title">Home service</h2>
+        <h2 id="home-title">Home <em>service</em></h2>
         <p>Send us your request and your area. The shop will contact you to confirm a time.</p>
         <BookButton label="Book now" />
       </div>
@@ -152,7 +150,7 @@ const mapQuery = "Sapele Road, Benin City, Edo State, Nigeria";
 function VisitInfo() {
   return (
     <Reveal>
-    <section className={`${styles.section} ${styles.splitSection} ${styles.visitSection}`} id="visit" aria-labelledby="visit-title">
+    <section className={`${styles.section} ${styles.splitSection} ${styles.visitSection} ${styles.darkSection}`} id="visit" aria-labelledby="visit-title">
       <div className={styles.splitCopy}>
         <span className={styles.tag}>FIND US</span>
         <h2 id="visit-title">Find us</h2>
@@ -186,9 +184,9 @@ function VisitInfo() {
 function BookCta() {
   return (
     <Reveal fadeOnly>
-    <section className={styles.bookCta} id="book" aria-labelledby="book-title">
+    <section className={`${styles.bookCta} ${styles.creamSection}`} id="book" aria-labelledby="book-title">
       <span className={styles.tag}>BOOK A CUT</span>
-      <h2 id="book-title">Ready for a fresh cut?</h2>
+      <h2 id="book-title">Ready for a <em>fresh cut?</em></h2>
       <p>Tell us when you'd like to come.</p>
       <BookButton label="Book now" />
     </section>
@@ -205,7 +203,6 @@ export default function Home() {
     <BookingProvider>
       <main className={styles.page}>
         <MobileNav />
-        <TopBar />
         <Hero />
         <div className={styles.content}>
           <CutsGrid />

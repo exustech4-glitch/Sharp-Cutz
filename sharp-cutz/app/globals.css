@@ -1,4 +1,14 @@
 :root {
+  --editorial-dark: oklch(0.16 0.004 80);
+  --editorial-cream: oklch(0.96 0.014 85);
+  --editorial-muted-dark: oklch(0.42 0.01 80);
+  --editorial-muted-light: oklch(0.77 0.01 85);
+  --editorial-line-dark: oklch(0.82 0.015 85);
+  --editorial-line-light: oklch(0.34 0.008 80);
+  --editorial-accent: oklch(0.8 0.12 85);
+  --editorial-serif: Georgia, "Times New Roman", serif;
+  --editorial-shade: linear-gradient(90deg, color-mix(in oklab, var(--editorial-dark) 86%, transparent), color-mix(in oklab, var(--editorial-dark) 12%, transparent)), linear-gradient(0deg, color-mix(in oklab, var(--editorial-dark) 75%, transparent), transparent 65%);
+
   color-scheme: dark;
   --obsidian: #121214;
   --carbon: #1a1b1f;

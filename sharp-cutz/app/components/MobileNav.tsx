@@ -21,7 +21,6 @@ export default function MobileNav() {
         SHARP CUTZ
       </a>
       <div className={styles.actions}>
-        <ThemeToggle />
         <button
           className={styles.toggle}
           type="button"
@@ -35,7 +34,6 @@ export default function MobileNav() {
             <span />
             <span />
           </span>
-          <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
               <nav
@@ -49,6 +47,7 @@ export default function MobileNav() {
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
+          <div className={styles.menuPreferences}><ThemeToggle /></div>
           <div className={styles.menuBook} onClick={() => setOpen(false)}>
             <BookButton label="Book a cut" />
           </div>
