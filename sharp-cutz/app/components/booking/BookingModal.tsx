@@ -218,8 +218,8 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
 
             {service === "Home service" && (
               <div className={styles.field}>
-                <label htmlFor="booking-area">Area</label>
-                <input id="booking-area" name="area" maxLength={80} required placeholder="Your area in Benin City" />
+                <label htmlFor="booking-area">Area where you stay</label>
+                <input id="booking-area" name="area" maxLength={80} required placeholder="e.g. GRA or Ugbowo" />
               </div>
             )}
 
@@ -244,3 +244,4 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
     </dialog>
   );
 }
+
