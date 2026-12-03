@@ -106,6 +106,51 @@ function splitLines(element: HTMLElement): LineSplit {
   };
 }
 
+const inCutsStage = (element: Element) => Boolean(element.closest("[data-cuts-stage]"));
+
+function revealClip(element: HTMLElement) {
+  gsap.fromTo(
+    element,
+    { clipPath: "inset(100% 0% 0% 0%)" },
+    {
+      clipPath: "inset(0% 0% 0% 0%)",
+      duration: 1.1,
+      ease: "power3.inOut",
+      clearProps: "clipPath",
+      scrollTrigger: { trigger: element, start: "top 85%", once: true },
+    },
+  );
+}
+
+function revealCardCopy(copy: HTMLElement) {
+  const number = copy.querySelector<HTMLElement>("[data-gsap-number]");
+  const rest = Array.from(copy.children).filter((child) => child !== number);
+  const timeline = gsap.timeline({
+    defaults: { ease: "power2.out", clearProps: "transform,opacity" },
+    scrollTrigger: { trigger: copy, start: "top 90%", once: true },
+  });
+  if (number) {
+    gsap.set(number, { opacity: 0, y: 12 });
+    timeline.to(number, { opacity: 1, y: 0, duration: 0.5 }, 0);
+  }
+  timeline.fromTo(rest, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, number ? 0.2 : 0);
+}
+
+const SWAP_GAP = 1.5;
+const SWAP_LEAD = 0.25;
+
+function stickyHeaderHeight() {
+  return Array.from(document.querySelectorAll<HTMLElement>("header")).reduce((height, header) => {
+    if (header.offsetHeight === 0 || getComputedStyle(header).position !== "sticky") return height;
+    return Math.max(height, header.offsetHeight);
+  }, 0);
+}
+
+function visibleHeight(element: HTMLElement | null) {
+  if (!element || getComputedStyle(element).display === "none") return 0;
+  return element.offsetHeight;
+}
+
 export default function ScrollMotion() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -147,19 +192,10 @@ export default function ScrollMotion() {
         );
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-gsap-clip]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.1,
-            ease: "power3.inOut",
-            clearProps: "clipPath",
-            scrollTrigger: { trigger: element, start: "top 85%", once: true },
-          },
-        );
-      });
+      gsap.utils
+        .toArray<HTMLElement>("[data-gsap-clip]")
+        .filter((element) => !inCutsStage(element))
+        .forEach(revealClip);
 
       const progressBar = document.querySelector<HTMLElement>("[data-scroll-progress]");
       if (progressBar) {
@@ -199,19 +235,10 @@ export default function ScrollMotion() {
         );
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-gsap-card]").forEach((copy) => {
-        const number = copy.querySelector<HTMLElement>("[data-gsap-number]");
-        const rest = Array.from(copy.children).filter((child) => child !== number);
-        const timeline = gsap.timeline({
-          defaults: { ease: "power2.out", clearProps: "transform,opacity" },
-          scrollTrigger: { trigger: copy, start: "top 90%", once: true },
-        });
-        if (number) {
-          gsap.set(number, { opacity: 0, y: 12 });
-          timeline.to(number, { opacity: 1, y: 0, duration: 0.5 }, 0);
-        }
-        timeline.fromTo(rest, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, number ? 0.2 : 0);
-      });
+      gsap.utils
+        .toArray<HTMLElement>("[data-gsap-card]")
+        .filter((copy) => !inCutsStage(copy))
+        .forEach(revealCardCopy);
 
       gsap.utils.toArray<HTMLElement>("[data-gsap-scale-in]").forEach((block) => {
         gsap.fromTo(
@@ -360,6 +387,104 @@ export default function ScrollMotion() {
         document.removeEventListener("keyup", release);
         splits.forEach((split) => split.revert());
         splits.clear();
+      };
+    });
+
+    // Pinning fights collapsing mobile address bars, so small screens keep the stacked reveals.
+    mm.add("(max-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      const stage = document.querySelector<HTMLElement>("[data-cuts-stage]");
+      if (!stage) return;
+      gsap.utils.toArray<HTMLElement>("[data-gsap-clip]", stage).forEach(revealClip);
+      gsap.utils.toArray<HTMLElement>("[data-gsap-card]", stage).forEach(revealCardCopy);
+    });
+
+    mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
+      const section = document.querySelector<HTMLElement>("#cuts");
+      const stage = section?.querySelector<HTMLElement>("[data-cuts-stage]");
+      if (!section || !stage) return;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-cut-card]", stage);
+      if (cards.length < 2) return;
+
+      const images = cards.flatMap((card) => {
+        const image = card.querySelector<HTMLElement>("[data-gsap-clip]");
+        return image ? [image] : [];
+      });
+      const bookBar = document.querySelector<HTMLElement>("[data-book-bar]");
+
+      stage.dataset.pinned = "";
+
+      const fitStage = () => {
+        images.forEach((image) => (image.style.maxHeight = ""));
+        const tallest = Math.max(...images.map((image) => image.offsetHeight));
+        const chrome = section.offsetHeight - tallest;
+        const room = window.innerHeight - stickyHeaderHeight() - visibleHeight(bookBar) - chrome;
+        const maxHeight = `${Math.max(200, Math.floor(room))}px`;
+        images.forEach((image) => (image.style.maxHeight = maxHeight));
+      };
+      fitStage();
+      ScrollTrigger.addEventListener("refreshInit", fitStage);
+
+      let active = 0;
+      const setActive = (index: number) => {
+        active = index;
+        cards.forEach((card, cardIndex) => {
+          card.style.pointerEvents = cardIndex === index ? "" : "none";
+        });
+      };
+      setActive(0);
+
+      gsap.set(cards.slice(1), { opacity: 0, y: 40 });
+
+      const swapTime = (index: number) => (index - 1) * SWAP_GAP + SWAP_LEAD;
+      const timeline = gsap.timeline({
+        defaults: { ease: "none", duration: 1 },
+        onUpdate: () => {
+          const time = timeline.time();
+          let index = 0;
+          for (let next = 1; next < cards.length; next++) {
+            if (time >= swapTime(next) + 0.5) index = next;
+          }
+          if (index !== active) setActive(index);
+        },
+        scrollTrigger: {
+          trigger: section,
+          start: () => `top ${stickyHeaderHeight()}px`,
+          end: () => `+=${(cards.length - 1) * window.innerHeight * 0.8}`,
+          pin: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          refreshPriority: 1,
+        },
+      });
+
+      cards.slice(1).forEach((card, offset) => {
+        const index = offset + 1;
+        const previous = cards[offset];
+        if (!previous) return;
+        timeline
+          .to(previous, { opacity: 0, y: -40 }, swapTime(index))
+          .to(card, { opacity: 1, y: 0 }, swapTime(index));
+      });
+      timeline.to({}, { duration: SWAP_LEAD });
+
+      // Keyboard users tabbing to a faded card's Book button get scrolled to that card.
+      const onFocusIn = (event: FocusEvent) => {
+        const index = cards.findIndex((card) => card.contains(event.target as Node));
+        const trigger = timeline.scrollTrigger;
+        if (index < 0 || index === active || !trigger) return;
+        const time = index === 0 ? 0 : swapTime(index) + 1;
+        const top = trigger.start + (time / timeline.duration()) * (trigger.end - trigger.start);
+        window.scrollTo({ top, behavior: "instant" });
+      };
+      stage.addEventListener("focusin", onFocusIn);
+
+      return () => {
+        stage.removeEventListener("focusin", onFocusIn);
+        ScrollTrigger.removeEventListener("refreshInit", fitStage);
+        delete stage.dataset.pinned;
+        images.forEach((image) => (image.style.maxHeight = ""));
+        cards.forEach((card) => (card.style.pointerEvents = ""));
       };
     });
 

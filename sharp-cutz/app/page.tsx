@@ -6,6 +6,7 @@ import BookButton from "./components/booking/BookButton";
 import ScrollMotion from "./components/ScrollMotion";
 import HeroSlideshow from "./components/HeroSlideshow";
 import NavBar from "./components/NavBar";
+import SiteFooter from "./components/SiteFooter";
 import { styles as styleList } from "./components/style-list";
 import styles from "./page.module.css";
 
@@ -74,9 +75,9 @@ function CutsGrid() {
         <h2 id="cuts-title" data-gsap-heading="">Our cuts</h2>
         <span className={styles.tag}>3 CUTS</span>
       </div>
-      <div className={styles.cutsGrid}>
+      <div className={styles.cutsGrid} data-cuts-stage="">
         {cuts.map((cut, index) => (
-          <article key={cut.title} className={styles.cutCard}>
+          <article key={cut.title} className={styles.cutCard} data-cut-card="">
             <div className={`${styles.imageSurface} ${styles.cardImage}`} data-gsap-clip="">
               <Image
                 src={cut.src}
@@ -198,10 +199,6 @@ function BookCta() {
   );
 }
 
-function Footer() {
-  return <footer className={styles.footer} data-gsap-fade="">{shop.name} · {shop.owner} · {shop.address}</footer>;
-}
-
 export default function Home() {
   return (
     <BookingProvider>
@@ -215,9 +212,9 @@ export default function Home() {
           <HomeService />
           <VisitInfo />
           <BookCta />
-          <Footer />
         </div>
-        <div className={styles.mobileBook}>
+        <SiteFooter />
+        <div className={styles.mobileBook} data-book-bar="">
           <BookButton label="Book a cut" />
         </div>
         <ScrollMotion />

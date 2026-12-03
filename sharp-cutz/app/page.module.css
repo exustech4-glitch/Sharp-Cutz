@@ -441,12 +441,6 @@
   color: var(--slate);
 }
 
-.footer {
-  padding: 24px 0 32px;
-  color: var(--slate);
-  font-size: 13px;
-}
-
 .mobileBook {
   position: fixed;
   z-index: 5;
@@ -778,7 +772,6 @@
 .cutCard:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
 .cutCard:hover .cardPhoto { transform: none; }
 .wideImage { border-radius: 0; }
-.footer { padding: 28px max(20px, calc((100% - var(--container)) / 2)); }
 .bookCta h2 { max-width: 18ch; }
 @media (min-width: 900px) {
   .hero { min-height: 520px; height: min(640px, calc(100svh - 128px)); padding: 64px max(24px, calc((100% - var(--container)) / 2)) 100px; }
@@ -795,4 +788,28 @@
   .styleCard { transition: border-color 200ms ease, box-shadow 200ms ease; }
   .styleCard:hover { border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 12px 32px -4px rgba(212, 175, 55, 0.08); }
   .styleCard:hover .cardPhoto { transform: scale(1.05); }
+}
+
+/* Desktop pinned "Our cuts" stage; data-pinned is set by ScrollMotion only above 768px. */
+.cutsGrid[data-pinned] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cutsGrid[data-pinned] > .cutCard {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 0;
+}
+.cutsGrid[data-pinned] .cardImage {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+.cutsGrid[data-pinned] .cardCopy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0;
 }
