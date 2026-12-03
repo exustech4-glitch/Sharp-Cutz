@@ -244,4 +244,3 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
     </dialog>
   );
 }
-
