@@ -7,7 +7,7 @@ import styles from "./NavBar.module.css";
 
 const links = [
   ["Our cuts", "#cuts"],
-  ["Styles", "#styles"],
+  ["Styles", "/styles"],
   ["Best times", "#times"],
   ["Home service", "#home"],
   ["Find us", "#visit"],
@@ -18,6 +18,7 @@ export default function NavBar() {
 
   useEffect(() => {
     const sections = links
+      .filter(([, href]) => href.startsWith("#"))
       .map(([, href]) => document.getElementById(href.slice(1)))
       .filter((section): section is HTMLElement => section !== null);
 
@@ -36,14 +37,14 @@ export default function NavBar() {
 
   return (
     <header className={styles.header}>
-      <a className={styles.wordmark} href="#top" aria-label="Sharp Cutz home">
+      <a className={styles.wordmark} href="/#top" aria-label="Sharp Cutz home">
         SHARP CUTZ
       </a>
       <nav className={styles.nav} aria-label="Site navigation">
         {links.map(([label, href]) => (
           <a
             key={href}
-            href={href}
+            href={href.startsWith("#") ? `/${href}` : href}
             className={`${styles.link} ${active === href ? styles.active : ""}`}
             aria-current={active === href ? "true" : undefined}
           >

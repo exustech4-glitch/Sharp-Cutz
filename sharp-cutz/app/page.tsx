@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { shop } from "@/lib/config";
 import BookingProvider from "./components/booking/BookingProvider";
 import BookButton from "./components/booking/BookButton";
@@ -58,7 +59,6 @@ function Hero() {
       <HeroSlideshow />
       <div className={styles.heroShade} aria-hidden="true" />
       <div className={styles.heroContent}>
-        <Reveal mode="load" fadeOnly><span className={styles.tag}>BARBERSHOP · BENIN CITY</span></Reveal>
         <Reveal mode="load" delay={0.08}><h1 id="hero-title">{shop.name}</h1></Reveal>
         <Reveal mode="load" delay={0.16}><p className={styles.serifPhrase}>{shop.tagline}</p></Reveal>
         <Reveal mode="load" delay={0.24} fadeOnly><BookButton label="Book a cut" /></Reveal>
@@ -101,37 +101,15 @@ function CutsGrid() {
   );
 }
 
-function StylesGallery() {
+function StylesTeaser() {
   return (
     <section className={`${styles.section} ${styles.darkSection}`} id="styles" aria-labelledby="styles-title">
       <div className={styles.sectionHeading}>
-        <h2 id="styles-title">Our styles</h2>
+        <h2 id="styles-title">Our <em>styles</em></h2>
         <span className={styles.tag}>{styleList.length} STYLES</span>
       </div>
-      <div className={styles.stylesGrid}>
-        {styleList.map((style, index) => (
-          <Reveal key={style.name} delay={(index % 3) * 0.06}>
-            <article className={styles.styleCard}>
-              <div className={`${styles.imageSurface} ${styles.cardImage} ${styles.styleImage}`}>
-                <Image
-                  src={style.src}
-                  alt={style.alt}
-                  fill
-                  sizes="(min-width: 900px) 33vw, 100vw"
-                  className={styles.cardPhoto}
-                />
-              </div>
-              <div className={styles.styleCopy}>
-                <h3>{style.name}</h3>
-                <p>{style.text}</p>
-                <div className={styles.styleBook}>
-                  <BookButton label={`Book ${style.name.toLowerCase()}`} preset={style.preset} />
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+      <p>Waves, afros, fades, line-ups, kids' cuts and home service — see real photos of each.</p>
+      <Link className={styles.directionsLink} href="/styles">View the style gallery →</Link>
     </section>
   );
 }
@@ -242,7 +220,7 @@ export default function Home() {
         <Hero />
         <div className={styles.content}>
           <CutsGrid />
-          <StylesGallery />
+          <StylesTeaser />
           <BestTimes />
           <HomeService />
           <VisitInfo />
