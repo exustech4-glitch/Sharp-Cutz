@@ -113,34 +113,6 @@
   fill: #25d366;
 }
 
-.whatsappButton {
-  position: fixed;
-  z-index: 6;
-  right: 20px;
-  bottom: 88px;
-  display: grid;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 28%);
-  transition: transform 160ms ease, background 160ms ease;
-}
-
-.whatsappButton svg {
-  width: 29px;
-  height: 29px;
-  fill: currentColor;
-}
-
-.whatsappButton:hover {
-  transform: translateY(-2px);
-  background: #1fb957;
-}
-
 .bottom {
   display: flex;
   flex-direction: column;
@@ -207,16 +179,5 @@
   .grid {
     grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr));
     gap: 40px;
-  }
-
-  .whatsappButton {
-    right: 28px;
-    bottom: 28px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsappButton {
-    transition: none;
   }
 }
