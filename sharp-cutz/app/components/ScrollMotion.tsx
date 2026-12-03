@@ -206,7 +206,10 @@ export default function ScrollMotion() {
           defaults: { ease: "power2.out", clearProps: "transform,opacity" },
           scrollTrigger: { trigger: copy, start: "top 90%", once: true },
         });
-        if (number) timeline.fromTo(number, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true });
+        if (number) {
+          gsap.set(number, { opacity: 0, y: 12 });
+          timeline.to(number, { opacity: 1, y: 0, duration: 0.5 }, 0);
+        }
         timeline.fromTo(rest, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, number ? 0.2 : 0);
       });
 
