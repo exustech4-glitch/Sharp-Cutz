@@ -6,6 +6,7 @@ import BookButton from "./components/booking/BookButton";
 import ScrollMotion from "./components/ScrollMotion";
 import HeroSlideshow from "./components/HeroSlideshow";
 import NavBar from "./components/NavBar";
+import SiteFooter from "./components/SiteFooter";
 import { styles as styleList } from "./components/style-list";
 import styles from "./page.module.css";
 
@@ -198,10 +199,6 @@ function BookCta() {
   );
 }
 
-function Footer() {
-  return <footer className={styles.footer} data-gsap-fade="">{shop.name} · {shop.owner} · {shop.address}</footer>;
-}
-
 export default function Home() {
   return (
     <BookingProvider>
@@ -215,8 +212,8 @@ export default function Home() {
           <HomeService />
           <VisitInfo />
           <BookCta />
-          <Footer />
         </div>
+        <SiteFooter />
         <div className={styles.mobileBook} data-book-bar="">
           <BookButton label="Book a cut" />
         </div>

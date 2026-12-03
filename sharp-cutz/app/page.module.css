@@ -441,12 +441,6 @@
   color: var(--slate);
 }
 
-.footer {
-  padding: 24px 0 32px;
-  color: var(--slate);
-  font-size: 13px;
-}
-
 .mobileBook {
   position: fixed;
   z-index: 5;
@@ -778,7 +772,6 @@
 .cutCard:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
 .cutCard:hover .cardPhoto { transform: none; }
 .wideImage { border-radius: 0; }
-.footer { padding: 28px max(20px, calc((100% - var(--container)) / 2)); }
 .bookCta h2 { max-width: 18ch; }
 @media (min-width: 900px) {
   .hero { min-height: 520px; height: min(640px, calc(100svh - 128px)); padding: 64px max(24px, calc((100% - var(--container)) / 2)) 100px; }
