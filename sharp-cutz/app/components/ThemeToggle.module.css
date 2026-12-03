@@ -7,18 +7,20 @@
   justify-content: center;
   padding: 0;
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--carbon);
-  color: var(--steel);
-  font: 600 11px var(--font-head);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--brass);
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .toggle:hover {
   border-color: var(--brass);
+}
+
+.toggle:active {
+  transform: scale(0.92);
 }
 
 .toggle:focus-visible {
@@ -26,14 +28,56 @@
   outline-offset: 3px;
 }
 
+.iconStack {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .icon {
+  position: absolute;
+  inset: 0;
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: var(--brass);
+  stroke: currentColor;
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 250ms ease;
+}
+
+.moon {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+
+/* Dark mode shows the sun (tap for light); light mode shows the moon. */
+.toggle[data-theme-state="dark"] .sun,
+.toggle[data-theme-state="light"] .moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.toggle[data-theme-state="dark"] .moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.toggle[data-theme-state="light"] .sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+@media (hover: hover) {
+  .toggle[data-theme-state="dark"]:hover .sun {
+    transform: rotate(45deg) scale(1);
+  }
+
+  .toggle[data-theme-state="light"]:hover .moon {
+    transform: rotate(-15deg) scale(1);
+  }
 }
 
 @media (max-width: 899px) {
@@ -44,5 +88,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toggle { transition: none; }
+  .toggle,
+  .icon {
+    transition: none;
+  }
 }

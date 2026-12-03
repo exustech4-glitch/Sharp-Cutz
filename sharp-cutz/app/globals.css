@@ -134,6 +134,22 @@ a {
   }
 }
 
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 .motion-ok [data-gsap-hero] {
   opacity: 0;
   animation: gsap-fallback-show 0.4s ease 2.5s forwards;
