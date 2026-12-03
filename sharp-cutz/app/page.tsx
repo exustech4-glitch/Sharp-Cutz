@@ -139,7 +139,7 @@ function HomeService() {
         <span className={styles.tag}>A HOME SERVICE WHEN YOU NEED IT</span>
         <h2 id="home-title" data-gsap-heading="">Home <em>service</em></h2>
         <p>Send us your request and your area. The shop will contact you to confirm a time.</p>
-        <BookButton label="Book now" />
+        <BookButton label="Book now" preset={{ service: "Home service" }} />
       </div>
       <div className={`${styles.imageSurface} ${styles.wideImage} ${styles.homeImage}`} data-gsap-clip="">
         <Image
