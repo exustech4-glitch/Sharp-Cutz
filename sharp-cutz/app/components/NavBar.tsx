@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BookButton from "./booking/BookButton";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./NavBar.module.css";
 
@@ -54,7 +53,6 @@ export default function NavBar() {
       </nav>
       <div className={styles.actions}>
         <ThemeToggle />
-        <BookButton label="Book now" />
       </div>
     </header>
   );
