@@ -74,9 +74,9 @@ function CutsGrid() {
         <h2 id="cuts-title" data-gsap-heading="">Our cuts</h2>
         <span className={styles.tag}>3 CUTS</span>
       </div>
-      <div className={styles.cutsGrid}>
+      <div className={styles.cutsGrid} data-cuts-stage="">
         {cuts.map((cut, index) => (
-          <article key={cut.title} className={styles.cutCard}>
+          <article key={cut.title} className={styles.cutCard} data-cut-card="">
             <div className={`${styles.imageSurface} ${styles.cardImage}`} data-gsap-clip="">
               <Image
                 src={cut.src}
@@ -217,7 +217,7 @@ export default function Home() {
           <BookCta />
           <Footer />
         </div>
-        <div className={styles.mobileBook}>
+        <div className={styles.mobileBook} data-book-bar="">
           <BookButton label="Book a cut" />
         </div>
         <ScrollMotion />
