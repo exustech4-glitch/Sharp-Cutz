@@ -34,10 +34,6 @@ export default function SiteFooter() {
         <path d="M0 0H1440V22C1200 52 960 56 720 40C480 24 240 20 0 40Z" />
       </svg>
 
-      <a className={styles.whatsappButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Sharp Cutz on WhatsApp">
-        <WhatsAppIcon />
-      </a>
-
       <div className={styles.inner}>
         <div className={styles.grid} data-gsap-fade="">
           <div className={styles.brand}>
