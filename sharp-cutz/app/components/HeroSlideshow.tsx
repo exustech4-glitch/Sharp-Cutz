@@ -82,7 +82,7 @@ export default function HeroSlideshow() {
 
   return (
     <>
-      <div ref={photos} className={styles.photos}>
+      <div ref={photos} className={styles.photos} data-hero-parallax="">
         {heroSlides.map((slide, position) => (
           <div key={slide.src} className={`${styles.slide} ${position === index ? styles.active : ""}`} aria-hidden={position !== index}>
             <Image src={slide.src} alt={slide.alt} fill sizes="100vw" preload={position === 0} loading={position === 0 ? undefined : "eager"} className={styles.photo} />

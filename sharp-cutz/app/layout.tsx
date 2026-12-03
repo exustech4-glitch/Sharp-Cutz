@@ -30,8 +30,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${hankenGrotesk.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${hankenGrotesk.variable}`} suppressHydrationWarning>
       <head>
+        {/* Hides only the hero intro before GSAP runs; a CSS fallback in globals.css reveals it if JS never loads. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ok")`,
+          }}
+        />
         <link rel="preconnect" href="https://vdk-viber-runtime-prod.bot.botpress.host" />
         <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
       </head>
