@@ -86,8 +86,8 @@ function CutsGrid() {
                 className={styles.cardPhoto}
               />
             </div>
-            <div className={styles.cardCopy} data-gsap-stagger="">
-              <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <div className={styles.cardCopy} data-gsap-card="">
+              <span className={styles.cardNumber} aria-hidden="true" data-gsap-number="">{String(index + 1).padStart(2, "0")}</span>
               <h3>{cut.title}</h3>
               <p>{cut.text}</p>
               <div className={styles.cardLink}><BookButton label="Book this cut" /></div>
@@ -116,10 +116,10 @@ function BestTimes() {
   return (
     <section className={`${styles.section} ${styles.bestTimes} ${styles.darkSection}`} id="times" aria-labelledby="times-title">
       <div className={styles.sectionHeading} data-gsap-stagger="">
-        <h2 id="times-title" data-gsap-heading="">Best times to come</h2>
+        <h2 id="times-title" data-gsap-heading="" data-gsap-rule="">Best times to come</h2>
         <span className={styles.tag}>3 BEST TIMES</span>
       </div>
-      <ul data-gsap-fade="">
+      <ul data-gsap-list="">
         {bestTimes.map((time, index) => (
           <li key={time}>
             <span className={`${styles.timeDot} ${index === 2 ? styles.busyDot : ""}`} aria-hidden="true" />
@@ -189,7 +189,7 @@ function VisitInfo() {
 
 function BookCta() {
   return (
-    <section className={`${styles.bookCta} ${styles.creamSection}`} id="book" aria-labelledby="book-title" data-gsap-stagger="">
+    <section className={`${styles.bookCta} ${styles.creamSection}`} id="book" aria-labelledby="book-title" data-gsap-stagger="" data-gsap-scale-in="">
       <span className={styles.tag}>BOOK A CUT</span>
       <h2 id="book-title" data-gsap-heading="">Ready for a <em>fresh cut?</em></h2>
       <p>Tell us when you'd like to come.</p>

@@ -15,6 +15,7 @@ export default function BookButton({ label, preset }: { label: string; preset?: 
       className={styles.bookButton}
       type="button"
       aria-haspopup="dialog"
+      data-book-button=""
       onClick={(event) => booking.openBooking(event.currentTarget, preset)}
     >
       {label}

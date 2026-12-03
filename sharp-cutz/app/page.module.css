@@ -115,6 +115,7 @@
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  scale: var(--press, 1);
 }
 
 .bookButton:hover {
@@ -123,8 +124,10 @@
   background: var(--gold-hover);
 }
 
-.bookButton:active {
-  transform: scale(0.97);
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.motion-ok)) .bookButton:active {
+    transform: scale(0.97);
+  }
 }
 
 .section {
@@ -311,6 +314,8 @@
   height: 2px;
   background: var(--brass);
   content: "";
+  transform: scaleX(var(--rule-scale, 1));
+  transform-origin: left center;
 }
 
 .bestTimes ul {

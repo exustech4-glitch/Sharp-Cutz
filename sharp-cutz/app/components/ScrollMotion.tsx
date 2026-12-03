@@ -161,6 +161,103 @@ export default function ScrollMotion() {
         );
       });
 
+      const progressBar = document.querySelector<HTMLElement>("[data-scroll-progress]");
+      if (progressBar) {
+        gsap.set(progressBar, { opacity: 1 });
+        gsap.fromTo(
+          progressBar,
+          { scaleX: 0 },
+          { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>("[data-gsap-rule]").forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { "--rule-scale": 0 },
+          {
+            "--rule-scale": 1,
+            ease: "none",
+            scrollTrigger: { trigger: heading, start: "top 90%", end: "top 55%", scrub: 0.5 },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-gsap-list]").forEach((list) => {
+        gsap.fromTo(
+          Array.from(list.children),
+          { opacity: 0, x: -24 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            stagger: 0.1,
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: list, start: "top 88%", once: true },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-gsap-card]").forEach((copy) => {
+        const number = copy.querySelector<HTMLElement>("[data-gsap-number]");
+        const rest = Array.from(copy.children).filter((child) => child !== number);
+        const timeline = gsap.timeline({
+          defaults: { ease: "power2.out", clearProps: "transform,opacity" },
+          scrollTrigger: { trigger: copy, start: "top 90%", once: true },
+        });
+        if (number) timeline.fromTo(number, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true });
+        timeline.fromTo(rest, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, number ? 0.2 : 0);
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-gsap-scale-in]").forEach((block) => {
+        gsap.fromTo(
+          block,
+          { opacity: 0, scale: 0.94 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: block, start: "top 85%", once: true },
+          },
+        );
+      });
+
+      let pressedButton: HTMLElement | null = null;
+      const pressTo = (button: HTMLElement, value: number) => {
+        context.add(() => {
+          gsap.to(button, {
+            "--press": value,
+            duration: value < 1 ? 0.12 : 0.35,
+            ease: value < 1 ? "power2.out" : "back.out(3)",
+            overwrite: true,
+          });
+        });
+      };
+      const press = (target: EventTarget | null) => {
+        const button = target instanceof Element ? target.closest<HTMLElement>("[data-book-button]") : null;
+        if (!button) return;
+        pressedButton = button;
+        pressTo(button, 0.97);
+      };
+      const release = () => {
+        if (pressedButton) pressTo(pressedButton, 1);
+        pressedButton = null;
+      };
+      const onPointerDown = (event: PointerEvent) => {
+        if (event.button === 0) press(event.target);
+      };
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (!event.repeat && (event.key === " " || event.key === "Enter")) press(event.target);
+      };
+      document.addEventListener("pointerdown", onPointerDown);
+      document.addEventListener("keydown", onKeyDown);
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+      document.addEventListener("keyup", release);
+
       const fadeItems = [
         ...gsap.utils.toArray<HTMLElement>("[data-gsap-fade]"),
         ...gsap.utils
@@ -253,6 +350,11 @@ export default function ScrollMotion() {
         active = false;
         window.clearTimeout(resizeTimer);
         window.removeEventListener("resize", onResize);
+        document.removeEventListener("pointerdown", onPointerDown);
+        document.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("pointerup", release);
+        window.removeEventListener("pointercancel", release);
+        document.removeEventListener("keyup", release);
         splits.forEach((split) => split.revert());
         splits.clear();
       };
@@ -261,5 +363,5 @@ export default function ScrollMotion() {
     return () => mm.revert();
   });
 
-  return null;
+  return <div className="scroll-progress" aria-hidden="true" data-scroll-progress="" />;
 }
