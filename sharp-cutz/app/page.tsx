@@ -3,7 +3,7 @@ import Link from "next/link";
 import { shop } from "@/lib/config";
 import BookingProvider from "./components/booking/BookingProvider";
 import BookButton from "./components/booking/BookButton";
-import Reveal from "./components/Reveal";
+import ScrollMotion from "./components/ScrollMotion";
 import HeroSlideshow from "./components/HeroSlideshow";
 import NavBar from "./components/NavBar";
 import { styles as styleList } from "./components/style-list";
@@ -55,13 +55,13 @@ const bestTimes = [
 
 function Hero() {
   return (
-    <section className={styles.hero} id="top" aria-labelledby="hero-title">
+    <section className={styles.hero} id="top" aria-labelledby="hero-title" data-hero="">
       <HeroSlideshow />
       <div className={styles.heroShade} aria-hidden="true" />
-      <div className={styles.heroContent}>
-        <Reveal mode="load" delay={0.08}><h1 id="hero-title">{shop.name}</h1></Reveal>
-        <Reveal mode="load" delay={0.16}><p className={styles.serifPhrase}>{shop.tagline}</p></Reveal>
-        <Reveal mode="load" delay={0.24} fadeOnly><BookButton label="Book a cut" /></Reveal>
+      <div className={styles.heroContent} data-hero-content="">
+        <h1 id="hero-title" data-gsap-heading="intro" data-gsap-hero="">{shop.name}</h1>
+        <p className={styles.serifPhrase} data-gsap-hero="">{shop.tagline}</p>
+        <div data-gsap-hero=""><BookButton label="Book a cut" /></div>
       </div>
     </section>
   );
@@ -70,15 +70,14 @@ function Hero() {
 function CutsGrid() {
   return (
     <section className={`${styles.section} ${styles.creamSection}`} id="cuts" aria-labelledby="cuts-title">
-      <div className={styles.sectionHeading}>
-        <h2 id="cuts-title">Our cuts</h2>
+      <div className={styles.sectionHeading} data-gsap-stagger="">
+        <h2 id="cuts-title" data-gsap-heading="">Our cuts</h2>
         <span className={styles.tag}>3 CUTS</span>
       </div>
       <div className={styles.cutsGrid}>
         {cuts.map((cut, index) => (
-          <Reveal key={cut.title} delay={index * 0.06}>
-          <article className={styles.cutCard}>
-            <div className={`${styles.imageSurface} ${styles.cardImage}`}>
+          <article key={cut.title} className={styles.cutCard}>
+            <div className={`${styles.imageSurface} ${styles.cardImage}`} data-gsap-clip="">
               <Image
                 src={cut.src}
                 alt={cut.alt}
@@ -87,14 +86,13 @@ function CutsGrid() {
                 className={styles.cardPhoto}
               />
             </div>
-            <div className={styles.cardCopy}>
-              <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <div className={styles.cardCopy} data-gsap-card="">
+              <span className={styles.cardNumber} aria-hidden="true" data-gsap-number="">{String(index + 1).padStart(2, "0")}</span>
               <h3>{cut.title}</h3>
               <p>{cut.text}</p>
               <div className={styles.cardLink}><BookButton label="Book this cut" /></div>
             </div>
           </article>
-          </Reveal>
         ))}
       </div>
     </section>
@@ -104,25 +102,24 @@ function CutsGrid() {
 function StylesTeaser() {
   return (
     <section className={`${styles.section} ${styles.darkSection}`} id="styles" aria-labelledby="styles-title">
-      <div className={styles.sectionHeading}>
-        <h2 id="styles-title">Our <em>styles</em></h2>
+      <div className={styles.sectionHeading} data-gsap-stagger="">
+        <h2 id="styles-title" data-gsap-heading="">Our <em>styles</em></h2>
         <span className={styles.tag}>{styleList.length} STYLES</span>
       </div>
-      <p>Waves, afros, fades, line-ups, kids' cuts and home service — see real photos of each.</p>
-      <Link className={styles.directionsLink} href="/styles">View the style gallery →</Link>
+      <p data-gsap-fade="">Waves, afros, fades, line-ups, kids' cuts and home service — see real photos of each.</p>
+      <Link className={styles.directionsLink} href="/styles" data-gsap-fade="">View the style gallery →</Link>
     </section>
   );
 }
 
 function BestTimes() {
   return (
-    <Reveal>
     <section className={`${styles.section} ${styles.bestTimes} ${styles.darkSection}`} id="times" aria-labelledby="times-title">
-      <div className={styles.sectionHeading}>
-        <h2 id="times-title">Best times to come</h2>
+      <div className={styles.sectionHeading} data-gsap-stagger="">
+        <h2 id="times-title" data-gsap-heading="" data-gsap-rule="">Best times to come</h2>
         <span className={styles.tag}>3 BEST TIMES</span>
       </div>
-      <ul>
+      <ul data-gsap-list="">
         {bestTimes.map((time, index) => (
           <li key={time}>
             <span className={`${styles.timeDot} ${index === 2 ? styles.busyDot : ""}`} aria-hidden="true" />
@@ -131,21 +128,19 @@ function BestTimes() {
         ))}
       </ul>
     </section>
-    </Reveal>
   );
 }
 
 function HomeService() {
   return (
-    <Reveal fadeOnly>
     <section className={`${styles.section} ${styles.splitSection} ${styles.creamSection}`} id="home" aria-labelledby="home-title">
-      <div className={styles.splitCopy}>
+      <div className={styles.splitCopy} data-gsap-stagger="">
         <span className={styles.tag}>A HOME SERVICE WHEN YOU NEED IT</span>
-        <h2 id="home-title">Home <em>service</em></h2>
+        <h2 id="home-title" data-gsap-heading="">Home <em>service</em></h2>
         <p>Send us your request and your area. The shop will contact you to confirm a time.</p>
         <BookButton label="Book now" />
       </div>
-      <div className={`${styles.imageSurface} ${styles.wideImage} ${styles.homeImage}`}>
+      <div className={`${styles.imageSurface} ${styles.wideImage} ${styles.homeImage}`} data-gsap-clip="">
         <Image
           src="/images/slideshow-home-20261201.jpg"
           alt="A Nigerian barber cutting a client's hair on a home veranda"
@@ -155,7 +150,6 @@ function HomeService() {
         />
       </div>
     </section>
-    </Reveal>
   );
 }
 
@@ -163,15 +157,14 @@ const mapQuery = "Sapele Road, Benin City, Edo State, Nigeria";
 
 function VisitInfo() {
   return (
-    <Reveal>
     <section className={`${styles.section} ${styles.splitSection} ${styles.visitSection} ${styles.darkSection}`} id="visit" aria-labelledby="visit-title">
-      <div className={styles.splitCopy}>
+      <div className={styles.splitCopy} data-gsap-stagger="">
         <span className={styles.tag}>FIND US</span>
-        <h2 id="visit-title">Find us</h2>
+        <h2 id="visit-title" data-gsap-heading="">Find us</h2>
         <p>{shop.name}, {shop.address}</p>
         <p className={styles.hours}>Hours: {shop.hours}</p>
       </div>
-      <div className={styles.mapCard}>
+      <div className={styles.mapCard} data-gsap-fade="">
         <iframe
           className={styles.mapFrame}
           title="Map showing Sharp Cutz on Sapele Road, Benin City"
@@ -191,25 +184,22 @@ function VisitInfo() {
         </div>
       </div>
     </section>
-    </Reveal>
   );
 }
 
 function BookCta() {
   return (
-    <Reveal fadeOnly>
-    <section className={`${styles.bookCta} ${styles.creamSection}`} id="book" aria-labelledby="book-title">
+    <section className={`${styles.bookCta} ${styles.creamSection}`} id="book" aria-labelledby="book-title" data-gsap-stagger="" data-gsap-scale-in="">
       <span className={styles.tag}>BOOK A CUT</span>
-      <h2 id="book-title">Ready for a <em>fresh cut?</em></h2>
+      <h2 id="book-title" data-gsap-heading="">Ready for a <em>fresh cut?</em></h2>
       <p>Tell us when you'd like to come.</p>
       <BookButton label="Book now" />
     </section>
-    </Reveal>
   );
 }
 
 function Footer() {
-  return <Reveal fadeOnly><footer className={styles.footer}>{shop.name} · {shop.owner} · {shop.address}</footer></Reveal>;
+  return <footer className={styles.footer} data-gsap-fade="">{shop.name} · {shop.owner} · {shop.address}</footer>;
 }
 
 export default function Home() {
@@ -230,6 +220,7 @@ export default function Home() {
         <div className={styles.mobileBook}>
           <BookButton label="Book a cut" />
         </div>
+        <ScrollMotion />
       </main>
     </BookingProvider>
   );

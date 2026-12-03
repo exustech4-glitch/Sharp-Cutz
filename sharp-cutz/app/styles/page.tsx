@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import BookingProvider from "../components/booking/BookingProvider";
 import BookButton from "../components/booking/BookButton";
 import NavBar from "../components/NavBar";
-import Reveal from "../components/Reveal";
+import ScrollMotion from "../components/ScrollMotion";
 import { styles as styleList } from "../components/style-list";
 import styles from "../page.module.css";
 
@@ -21,14 +21,13 @@ export default function StylesPage() {
         <div className={styles.content}>
           <section className={`${styles.section} ${styles.darkSection}`} aria-labelledby="gallery-title">
             <Link className={styles.directionsLink} href="/">← Back to home</Link>
-            <div className={styles.sectionHeading}>
-              <h1 id="gallery-title">Style <em>gallery</em></h1>
+            <div className={styles.sectionHeading} data-gsap-stagger="">
+              <h1 id="gallery-title" data-gsap-heading="">Style <em>gallery</em></h1>
               <span className={styles.tag}>{styleList.length} STYLES</span>
             </div>
             <div className={styles.stylesGrid}>
-              {styleList.map((style, index) => (
-                <Reveal key={style.name} delay={(index % 3) * 0.06}>
-                  <article className={styles.styleCard}>
+              {styleList.map((style) => (
+                <article key={style.name} className={styles.styleCard} data-gsap-fade="">
                     <div className={`${styles.imageSurface} ${styles.cardImage} ${styles.styleImage}`}>
                       <Image src={style.src} alt={style.alt} fill sizes="(min-width: 900px) 33vw, 100vw" className={styles.cardPhoto} />
                     </div>
@@ -40,7 +39,6 @@ export default function StylesPage() {
                       </div>
                     </div>
                   </article>
-                </Reveal>
               ))}
             </div>
           </section>
@@ -48,6 +46,7 @@ export default function StylesPage() {
         <div className={styles.mobileBook}>
           <BookButton label="Book a cut" />
         </div>
+        <ScrollMotion />
       </main>
     </BookingProvider>
   );
