@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       service,
       preferred_day: preferredDay,
       area: service === "Home service" ? areaInput : null,
-      style: style || null,
+      ...(style ? { style } : {}),
       note: note || null,
     });
 
