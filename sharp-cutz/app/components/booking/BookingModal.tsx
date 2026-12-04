@@ -10,7 +10,7 @@ const preferredDays = ["Weekday afternoon", "Friday", "Saturday", "Sunday", "Not
 
 const DIALOG_EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
-type BookingResponse = { ok?: boolean; field?: string };
+type BookingResponse = { ok?: boolean; field?: string; error?: string };
 
 export type BookingPreset = { service?: string; style?: string } | null;
 
@@ -110,8 +110,7 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
       service: values.service,
       preferred_day: values.preferred_day,
       area: values.area,
-      style: preset?.style ?? "",
-      note: values.note,
+      note: [preset?.style ? `Style: ${preset.style}` : "", String(values.note ?? "").trim()].filter(Boolean).join(" — "),
       website: values.website,
     };
 
@@ -124,6 +123,7 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
       const result = (await response.json().catch(() => ({}))) as BookingResponse;
 
       if (!response.ok || result.ok !== true) {
+        console.error("Booking request failed:", response.status, result);
         const messages: Record<string, string> = {
           name: "Enter your name to continue.",
           phone: "Enter a valid phone number so the shop can reach you.",
@@ -131,13 +131,14 @@ export default function BookingModal({ open, onClose, preset }: { open: boolean;
           preferred_day: "Choose a preferred day to continue.",
           area: "Enter your area for home service.",
         };
-        setErrorMessage(messages[result.field ?? ""] ?? "Something went wrong. Please try again.");
+        setErrorMessage(messages[result.field ?? ""] ?? "Your booking wasn't saved. Please try again, or call the shop.");
         return;
       }
 
       setIsSent(true);
-    } catch {
-      setErrorMessage("Something went wrong. Please try again.");
+    } catch (error) {
+      console.error("Booking request could not be sent:", error);
+      setErrorMessage("We couldn't send your booking. Check your connection and try again, or call the shop.");
     } finally {
       setIsSending(false);
     }

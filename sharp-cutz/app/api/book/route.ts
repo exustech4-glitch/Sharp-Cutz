@@ -56,10 +56,11 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("Booking request could not be saved:", error.code);
-      return bad("save", 500);
+      console.error("Booking request could not be saved:", error);
+      return NextResponse.json({ ok: false, field: "save", error: error.message }, { status: 500 });
     }
-  } catch {
+  } catch (error) {
+    console.error("Booking backend is not configured or unreachable:", error);
     return bad("configuration", 503);
   }
 
